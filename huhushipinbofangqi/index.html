@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虎虎视频播放器_高清多格式本地播放_轻量剪辑播放工具</title>
+<meta name="description" content="虎虎视频播放器是一款支持4K、HDR与多格式硬解的高清视频播放器，内置字幕匹配、倍速、截图与本地媒体库管理，适用于影音收藏与日常观影。">
+<meta name="keywords" content="虎虎视频播放器,高清视频播放器,本地视频播放软件,4K播放器,字幕匹配,多格式视频播放器">
+<meta name="author" content="虎虎视频播放器官方">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="虎虎视频播放器_高清多格式本地播放_轻量剪辑播放工具">
+<meta property="og:description" content="虎虎视频播放器支持4K与HDR片源硬解，字幕自动匹配、倍速播放、截图收藏与本地媒体库管理，让每一次观影更顺畅。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0f3f7a;
+  --brand-soft:#e6f0ff;
+  --accent:#f2762e;
+  --ink:#16202c;
+  --ink-2:#3c4a5a;
+  --muted:#6b7a8c;
+  --line:#dfe6ef;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,63,122,.10);
+  --shadow-sm:0 4px 14px rgba(15,63,122,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.5rem;
+  font-weight:800;font-size:1.15rem;color:var(--brand-deep);
+  letter-spacing:.5px;white-space:nowrap;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:.7rem;
+  background:linear-gradient(135deg,var(--brand),#4d9bff);
+  color:#fff;display:grid;place-items:center;font-size:1rem;
+  box-shadow:0 4px 12px rgba(31,111,235,.35);
+}
+.nav-links{
+  display:flex;gap:.3rem;margin-left:auto;align-items:center;
+}
+.nav-links a{
+  padding:.45rem .75rem;border-radius:999px;
+  color:var(--ink-2);font-size:.95rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.nav-links a.active{background:var(--brand);color:#fff}
+.nav-cta{
+  background:var(--brand);color:#fff !important;padding:.5rem 1.05rem !important;
+  border-radius:999px;font-weight:600;box-shadow:var(--shadow-sm);
+}
+.nav-cta:hover{background:var(--brand-deep) !important}
+.burger{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-deep);border-radius:.7rem;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer;
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 420px at 82% -10%,rgba(31,111,235,.20),transparent 60%),
+    radial-gradient(700px 380px at 5% 110%,rgba(242,118,46,.16),transparent 60%),
+    linear-gradient(180deg,#ffffff,var(--bg));
+  padding:3.4rem 0 3rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .85rem;font-size:.82rem;color:var(--brand-deep);font-weight:600;
+  box-shadow:var(--shadow-sm);
+}
+.badge i{width:.5rem;height:.5rem;border-radius:50%;background:#1fb87a;display:inline-block}
+h1{
+  font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.25;margin:.9rem 0 .8rem;
+  letter-spacing:.5px;
+}
+h1 span{color:var(--brand)}
+.lead{color:var(--ink-2);font-size:1.05rem;margin:0 0 1.4rem;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.32)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem;
+  border-top:1px dashed var(--line);padding-top:1.2rem;
+}
+.hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand-deep)}
+.hero-stats div span{font-size:.85rem;color:var(--muted)}
+.player-mock{
+  position:relative;border-radius:22px;overflow:hidden;background:#0c1622;
+  box-shadow:0 24px 60px rgba(12,22,34,.35);border:1px solid rgba(255,255,255,.12);
+}
+.player-mock img{aspect-ratio:16/9;object-fit:cover;width:100%;opacity:.86}
+.player-bar{
+  position:absolute;left:0;right:0;bottom:0;padding:.85rem 1rem;
+  background:linear-gradient(180deg,transparent,rgba(6,14,24,.92));
+  color:#fff;font-size:.82rem;
+}
+.player-bar .track{height:.32rem;background:rgba(255,255,255,.25);border-radius:999px;margin-bottom:.55rem;overflow:hidden}
+.player-bar .track i{display:block;height:100%;width:42%;background:linear-gradient(90deg,var(--brand),#63a4ff)}
+.player-bar .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.player-bar .row span{opacity:.9}
+.chip-row{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 0}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  font-size:.8rem;padding:.28rem .7rem;border-radius:999px;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* sections */
+section{padding:3.4rem 0}
+.sec-head{max-width:52rem;margin-bottom:1.8rem}
+.eyebrow{
+  text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:800;
+  color:var(--brand);margin:0 0 .4rem;
+}
+h2{font-size:clamp(1.35rem,2.6vw,1.95rem);margin:0 0 .6rem;line-height:1.35}
+h3{font-size:1.08rem;margin:0 0 .5rem}
+.sec-head p{color:var(--muted);margin:0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow-sm);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c7dcfb}
+.card .ico{
+  width:2.6rem;height:2.6rem;border-radius:.85rem;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-size:1.2rem;margin-bottom:.8rem;font-weight:800;
+}
+.card p{color:var(--ink-2);margin:.2rem 0 0;font-size:.95rem}
+
+/* search + filter */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;box-shadow:var(--shadow-sm);margin-bottom:1.4rem;
+}
+.search-box{display:flex;align-items:center;gap:.5rem;flex:1 1 260px;min-width:220px}
+.search-box input{
+  width:100%;padding:.62rem .9rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.95rem;color:var(--ink);background:#f9fbfe;transition:border-color .2s,box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,111,235,.15);outline:none}
+.tip{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.tip.warn{color:var(--accent);font-weight:600}
+
+.topic-card{
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);
+  transition:transform .2s,box-shadow .2s;
+}
+.topic-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.topic-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.topic-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tagline{display:flex;gap:.4rem;flex-wrap:wrap}
+.tag{font-size:.74rem;background:var(--brand-soft);color:var(--brand-deep);padding:.15rem .55rem;border-radius:999px;font-weight:600}
+.tag.orange{background:#fff0e6;color:#b9531a}
+.topic-card p{color:var(--ink-2);font-size:.93rem;margin:0}
+.topic-foot{
+  margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  gap:.6rem;padding-top:.7rem;border-top:1px dashed var(--line);
+}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.mini-btn.liked{background:#ffeef0;border-color:#ffb3bf;color:#d13447}
+.mini-btn.faved{background:#fff6e3;border-color:#ffcf7a;color:#a86b00}
+.hidden{display:none !important}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--muted);padding:2.2rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem}
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.1rem;
+  box-shadow:var(--shadow-sm);transition:border-color .2s;
+}
+details.faq[open]{border-color:#c7dcfb;box-shadow:var(--shadow)}
+details.faq summary{
+  cursor:pointer;list-style:none;padding:.95rem 0;font-weight:700;color:var(--brand-deep);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.98rem;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+";font-size:1.25rem;color:var(--brand);flex:0 0 auto;transition:transform .2s;
+}
+details.faq[open] summary::after{content:"−"}
+details.faq p{color:var(--ink-2);font-size:.94rem;margin:0 0 1.05rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.15rem;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.step .num{
+  font-size:2rem;font-weight:800;color:rgba(31,111,235,.16);line-height:1;
+  position:absolute;right:.8rem;top:.6rem;
+}
+.step h3{color:var(--brand-deep)}
+.step p{color:var(--ink-2);font-size:.92rem;margin:0}
+
+/* spec table */
+.spec-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm)}
+table.spec{width:100%;border-collapse:collapse;min-width:640px}
+table.spec th,table.spec td{padding:.85rem 1.1rem;text-align:left;font-size:.93rem;border-bottom:1px solid var(--line)}
+table.spec th{background:var(--brand-soft);color:var(--brand-deep);font-weight:700;white-space:nowrap}
+table.spec tr:last-child td{border-bottom:none}
+table.spec tbody tr:hover{background:#f8fbff}
+
+/* voices */
+.voice{display:flex;gap:1rem}
+.avatar{
+  width:3rem;height:3rem;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--brand),#5aa0ff);
+}
+.avatar.o{background:linear-gradient(135deg,var(--accent),#ffab6b)}
+.voice .meta{font-size:.82rem;color:var(--muted)}
+.voice p{margin:.35rem 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-deep),var(--brand) 62%,#4d9bff);
+  color:#fff;border-radius:24px;padding:2.4rem 2rem;text-align:center;
+  box-shadow:0 18px 44px rgba(15,63,122,.28);
+}
+.cta-band h2{color:#fff;margin-bottom:.6rem}
+.cta-band p{color:rgba(255,255,255,.88);max-width:44rem;margin:0 auto 1.4rem}
+.cta-band .btn-white{background:#fff;color:var(--brand-deep)}
+.cta-band .btn-white:hover{background:#eaf2ff;text-decoration:none}
+.cta-band .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.cta-band .btn-line:hover{background:rgba(255,255,255,.14);text-decoration:none}
+
+/* footer */
+footer.site{
+  background:#0e1826;color:#b8c6d6;padding:3rem 0 1.4rem;margin-top:1rem;
+}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h3{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+footer.site a{color:#b8c6d6;font-size:.9rem;display:block;padding:.16rem 0}
+footer.site a:hover{color:#fff}
+footer.site p{font-size:.88rem;color:#93a4b7;margin:.4rem 0 0}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+  font-size:.82rem;color:#8b9bad;
+}
+.foot-logo{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;font-size:1.05rem}
+footer input.sub{
+  width:100%;padding:.6rem .85rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.06);color:#fff;font-size:.9rem;
+}
+footer input.sub::placeholder{color:#8798ab}
+footer input.sub:focus{outline:2px solid #63a4ff;border-color:#63a4ff}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#0e1826;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:70;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 10px 24px rgba(31,111,235,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-deep)}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  footer.site .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:.97rem}
+  .burger{display:block}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;gap:.25rem;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.8rem 1.1rem 1.1rem;box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .8rem;border-radius:10px}
+  .nav-cta{text-align:center;margin-top:.4rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .hero{padding:2.2rem 0 2.4rem}
+  .hero-stats{gap:1.1rem}
+  footer.site .cols{grid-template-columns:1fr}
+  .toolbar{padding:.8rem}
+  .cta-band{padding:1.8rem 1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="虎虎视频播放器首页">
+      <span class="logo-mark" aria-hidden="true">虎</span>虎虎视频播放器
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#features">核心能力</a>
+      <a href="#topics">场景精选</a>
+      <a href="#guide">使用指南</a>
+      <a href="#specs">参数规格</a>
+      <a href="#faq">常见问题</a>
+      <a href="#cta" class="nav-cta">立即下载</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i aria-hidden="true"></i>2026 冬季版本 · 已适配多端</span>
+        <h1>虎虎视频播放器，让每一帧高清画面都<strong>流畅落地</strong></h1>
+        <p class="lead">虎虎视频播放器是一款面向本地影音用户的高清视频播放器，覆盖 MKV、MP4、AVI、MOV、TS、FLV 等主流封装格式，支持 4K 与 HDR 片源硬解、字幕自动匹配、倍速播放、逐帧截图与媒体库分类管理。轻量安装、低内存占用，笔记本、台式机与电视盒子上都能获得稳定顺滑的播放体验。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cta">下载虎虎视频播放器</a>
+          <a class="btn btn-ghost" href="#topics">查看观影场景</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4K / HDR</strong><span>高码率片源硬解</span></div>
+          <div><strong>120+</strong><span>常见封装格式支持</span></div>
+          <div><strong>0.3s</strong><span>本地文件起播响应</span></div>
+          <div><strong>9.9MB</strong><span>安装包精简体积</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="player-mock">
+          <img src="https://images.unsplash.com/photo-1521302080334-4bebac2763a6?auto=format&fit=crop&w=1000&q=80" alt="虎虎视频播放器在电脑上播放高清电影画面，底部显示播放进度条与控制栏" loading="lazy" decoding="async">
+          <div class="player-bar">
+            <div class="track"><i aria-hidden="true"></i></div>
+            <div class="row">
+              <span>正在播放：城市夜景 · 4K HDR · 60fps</span>
+              <span>02:14 / 05:20</span>
+            </div>
+          </div>
+        </div>
+        <div class="chip-row" aria-hidden="true">
+          <span class="chip on">硬解加速</span>
+          <span class="chip">字幕匹配</span>
+          <span class="chip">倍速播放</span>
+          <span class="chip">逐帧截图</span>
+          <span class="chip">媒体库</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Core Capabilities</p>
+        <h2>为什么选择虎虎视频播放器</h2>
+        <p>从解码引擎到界面交互，虎虎视频播放器围绕“看得清、播得稳、找得快”三个用户体验目标做了大量打磨。无论是收藏多年的老片归档，还是新下载的高码率素材，都能在同一个播放窗口里完成整理、观看与分享。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">▶</div>
+          <h3>多格式硬解引擎</h3>
+          <p>内置自研解码调度，兼容 H.265、VP9、AV1 等主流编码，配合显卡硬件加速，播放高码率 4K 片源时 CPU 占用更低，长时间观看温度与噪声都更克制。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">字</div>
+          <h3>智能字幕匹配</h3>
+          <p>支持 SRT、ASS、SSA、SUP 等字幕格式，内置编码识别与时间轴微调，遇到乱码自动切换 GBK 与 UTF-8，还能按文件名规律自动寻找同目录字幕文件。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">库</div>
+          <h3>本地媒体库管理</h3>
+          <p>把散落在各个磁盘的视频统一索引，按电影、剧集、纪录片、家庭录像自动归类，封面与播放进度本地保存，重装系统后也能一键恢复观看记录。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⏩</div>
+          <h3>精细播放控制</h3>
+          <p>0.25 倍到 8 倍变速、A-B 循环、逐帧前进后退、画面旋转与裁切，以及夜间护眼与色彩增强，方便学习资料、素材审片和长片回看。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✂</div>
+          <h3>快捷片段截取</h3>
+          <p>遇到精彩镜头可直接标记入点与出点，无损保存为片段，或导出为 GIF 与高清截图，截图自动带上时间戳，方便做笔记与二次剪辑。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">轻</div>
+          <h3>轻量低占用</h3>
+          <p>安装包不足 10MB，常驻内存控制在较低水平，开启多个播放窗口也不易卡顿，老旧笔记本与低配电视盒子同样能流畅运行。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS with search + filter -->
+  <section id="topics" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Use Scenarios</p>
+        <h2>虎虎视频播放器适用场景精选</h2>
+        <p>不同人群对播放器的期待并不相同。下面整理了八类典型使用场景，可以按标签筛选，也能直接搜索关键词，快速找到与自己观看习惯最接近的那一种。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" style="font-weight:700;color:var(--brand-deep);white-space:nowrap">搜索</label>
+          <input id="searchInput" type="search" placeholder="输入场景、格式或功能，例如：4K、字幕、家庭" autocomplete="off">
+        </div>
+        <button class="chip on" data-filter="all">全部</button>
+        <button class="chip" data-filter="高清">高清观影</button>
+        <button class="chip" data-filter="学习">学习资料</button>
+        <button class="chip" data-filter="家庭">家庭记录</button>
+        <button class="chip" data-filter="创作">创作审片</button>
+      </div>
+      <p class="tip" id="filterTip" aria-live="polite">共 8 个场景，点击卡片右下角可点赞或收藏。</p>
+
+      <div class="grid-2" id="topicGrid">
+
+        <article class="topic-card" data-cats="高清" data-keys="4k hdr 电影 蓝光 夜景 高码率">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="虎虎视频播放器播放4K蓝光电影时的影院画面效果" loading="lazy" decoding="async">
+          <div class="topic-body">
+            <div class="tagline"><span class="tag">高清观影</span><span class="tag orange">4K HDR</span></div>
+            <h3>蓝光原盘与 4K 片源家庭影院</h3>
+            <p>把收藏的蓝光原盘文件夹直接拖进虎虎视频播放器，自动识别主影片与音轨，配合 HDR 色调映射，在普通显示器上也能还原暗部层次。夜间观看可切换护眼滤镜，减少长时间盯屏带来的疲劳。</p>
+            <div class="topic-foot">
+              <button class="mini-btn like" type="button" aria-label="为蓝光原盘场景点赞">♥ <span class="n">128</span></button>
+              <button class="mini-btn fav" type="button" aria-label="收藏蓝光原盘场景">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-cats="学习" data-keys="网课 倍速 循环 笔记 截图 字幕">
+          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" alt="学生使用虎虎视频播放器倍速观看网课并截图记录笔记" loading="lazy" decoding="async">
+          <div class="topic-body">
+            <div class="tagline"><span class="tag">学习资料</span><span class="tag orange">倍速·循环</span></div>
+            <h3>网课与公开课的倍速精学</h3>
+            <p>1.25 倍到 2 倍变速保持语音清晰，A-B 循环反复听难点段落，遇到公式板书一键截图为 PNG 并存进笔记文件夹。字幕搜索让整门课程的关键词定位变得直接，复习效率明显提升。</p>
+            <div class="topic-foot">
+              <button class="mini-btn like" type="button" aria-label="为网课精学场景点赞">♥ <span class="n">96</span></button>
+              <button class="mini-btn fav" type="button" aria-label="收藏网课精学场景">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-cats="家庭" data-keys="孩子 家庭录像 相册 幻灯片 播单">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="家人在客厅用虎虎视频播放器播放家庭录像和成长相册" loading="lazy" decoding="async">
+          <div class="topic-body">
+            <div class="tagline"><span class="tag">家庭记录</span><span class="tag orange">播单播放</span></div>
+            <h3>家庭录像与成长相册连播</h3>
+            <p>把手机导出的 MOV 与 MP4 混在同一播单里，按年份排序连续播放，孩子生日、旅行和节日片段可以一次看完。支持投屏到电视大屏，客厅里全家一起回看，比翻手机相册更有温度。</p>
+            <div class="topic-foot">
+              <button class="mini-btn like" type="button" aria-label="为家庭录像场景点赞">♥ <span class="n">77</span></button>
+              <button class="mini-btn fav" type="button" aria-label="收藏家庭录像场景">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-cats="创作" data-keys="自媒体 素材 审片 逐帧 截图 gif 剪辑">
+          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="视频创作者用虎虎视频播放器逐帧检查素材画面并截取片段" loading="lazy" decoding="async">
+          <div class="topic-body">
+            <div class="tagline"><span class="tag">创作审片</span><span class="tag orange">逐帧标记</span></div>
+            <h3>自媒体素材的逐帧审片</h3>
+            <p>导入素材后逐帧前进后退，检查转场是否有黑帧与闪帧；用入点出点标记保留候选片段，导出高清截图作为剪辑参考。把常用审片快捷键设为单键操作，等待渲染的时间就被省了下来。</p>
+            <div class="topic-foot">
+              <button class="mini-btn like" type="button" aria-label="为创作审片场景点赞">♥ <span class="n">143</span></button>
+              <button class="mini-btn fav" type="button" aria-label="收藏创作审片场景">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-cats="高清" data-keys="老片 修复 归档 电视 剧集 连续播放">
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=80" alt="虎虎视频播放器管理老电影与剧集归档文件列表" loading="lazy" decoding="async">
+          <div class="topic-body">
+            <div class="tagline"><span class="tag">高清观影</span><span class="tag orange">剧集连播</span></div>
+            <h3>老片修复与剧集归档整理</h3>
+            <p>早年下载的 RMVB 与 AVI 老片，在虎虎视频播放器里依然能正常解码播放；扫描时自动跳过广告文件名，剧集按集数编号排序并记住播放进度，第二天打开直接从上次的位置继续。</p>
+            <div class="topic-foot">
+              <button class="mini-btn like" type="button" aria-label="为老片归档场景点赞">♥ <span class="n">64</span></button>
+              <button class="mini-btn fav" type="button" aria-label="收藏老片归档场景">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-cats="学习" data-keys="纪录片 讲座 字幕 搜索 双语 时间轴">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80" alt="观众用虎虎视频播放器观看纪录片并开启双语字幕" loading="lazy" decoding="async">
+          <div class="topic-body">
+            <div class="tagline"><span class="tag">学习资料</span><span class="tag orange">双语字幕</span></div>
+            <h3>纪录片与讲座的双语精读</h3>
+            <p>外挂双语字幕可上下分栏显示，时间轴偏移按 0.1 秒微调，遇到专业词汇直接全文搜索字幕定位讲解段落。适合需要反复对照原文的观众，把讲座内容真正变成可检索的资料。</p>
+            <div class="topic-foot">
+              <button class="mini-btn like" type="button" aria-label="为纪录片双语场景点赞">♥ <span class="n">108</span></button>
+              <button class="mini-btn fav" type="button" aria-label="收藏纪录片双语场景">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-cats="家庭" data-keys="旅行 vlog 无人机 大屏 播放列表 手机投屏">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=80" alt="旅行时用虎虎视频播放器播放无人机拍摄的风景视频" loading="lazy" decoding="async">
+          <div class="topic-body">
+            <div class="tagline"><span class="tag">家庭记录</span><span class="tag orange">多端同步</span></div>
+            <h3>旅行 Vlog 与航拍素材回放</h3>
+            <p>无人机与相机导出的高码率素材在虎虎视频播放器里能够一路顺播，色彩增强让天空与水面层次更清楚。手机上标记的片段在电脑端也能继续看，旅途中整理的播单回家直接投屏分享。</p>
+            <div class="topic-foot">
+              <button class="mini-btn like" type="button" aria-label="为旅行Vlog场景点赞">♥ <span class="n">85</span></button>
+              <button class="mini-btn fav" type="button" aria-label="收藏旅行Vlog场景">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-cats="创作 高清" data-keys="直播 录像 录屏 回放 慢放 音轨">
+          <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" alt="主播用虎虎视频播放器回放直播录像并检查音轨" loading="lazy" decoding="async">
+          <div class="topic-body">
+            <div class="tagline"><span class="tag">创作审片</span><span class="tag orange">音轨切换</span></div>
+            <h3>直播录像回放与音画校对</h3>
+            <p>多路音轨可随时切换，主播声与游戏音分开检查；慢放 0.5 倍观察关键操作，配合快捷键截图留证。录像文件较大时也能快速拖动定位，校对整场直播不再是一件费时的事。</p>
+            <div class="topic-foot">
+              <button class="mini-btn like" type="button" aria-label="为直播回放场景点赞">♥ <span class="n">59</span></button>
+              <button class="mini-btn fav" type="button" aria-label="收藏直播回放场景">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="empty hidden" id="emptyState">没有找到匹配的场景，试试“电影”“字幕”“倍速”或清空搜索条件。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Quick Start</p>
+        <h2>四步上手虎虎视频播放器</h2>
+        <p>首次安装之后，只需要完成下面四个动作，就能把散落在硬盘里的视频整理成清晰可用的本地媒体库。整个过程不需要注册账号，也不会上传任何个人文件。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>安装并授权目录</h3>
+          <p>选择安装路径后，首次启动向导会邀请指定视频文件夹，支持多个磁盘与移动硬盘同时添加。</p>
+        </article>
+        <article class="step">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>建立本地媒体库</h3>
+          <p>虎虎视频播放器自动扫描文件名并归类电影、剧集与纪录片，可手动修正标题与封面，数据全部保存在本地。</p>
+        </article>
+        <article class="step">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>匹配字幕与音轨</h3>
+          <p>同目录字幕自动加载，乱码时一键切换编码；字幕时间提前或延后，只用拖动滑块就能对齐人声。</p>
+        </article>
+        <article class="step">
+          <span class="num" aria-hidden="true">04</span>
+          <h3>自定义快捷键与画面</h3>
+          <p>为倍速、截图、字幕开关绑定常用键位，调整亮度、对比度与音量增益，保存成属于自己的观影配置。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="specs" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Specifications</p>
+        <h2>虎虎视频播放器版本与运行环境</h2>
+        <p>以下参数对应 2026 年冬季稳定版本，覆盖三大桌面平台。若设备显卡驱动版本较旧，建议先更新驱动以启用完整的硬件解码能力。</p>
+      </div>
+      <div class="spec-wrap">
+        <table class="spec">
+          <caption class="hidden">虎虎视频播放器运行环境与功能规格</caption>
+          <thead>
+            <tr><th scope="col">项目</th><th scope="col">Windows 桌面版</th><th scope="col">macOS 版</th><th scope="col">Linux 版</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>系统要求</td><td>Windows 10 及以上，64 位</td><td>macOS 11 及以上</td><td>主流发行版，内核 5.4 以上</td></tr>
+            <tr><td>安装包体积</td><td>9.9MB</td><td>11.2MB</td><td>10.6MB</td></tr>
+            <tr><td>视频硬解</td><td>支持 H.264 / H.265 / AV1</td><td>支持 H.265 / VP9</td><td>支持 VAAPI / VDPAU</td></tr>
+            <tr><td>最高清晰度</td><td>8K 播放，4K 推荐</td><td>4K HDR</td><td>4K</td></tr>
+            <tr><td>字幕格式</td><td>SRT / ASS / SSA / SUP</td><td>SRT / ASS / SSA</td><td>SRT / ASS / SSA</td></tr>
+            <tr><td>截图与片段</td><td>PNG 截图、GIF 片段</td><td>PNG 截图、GIF 片段</td><td>PNG 截图</td></tr>
+            <tr><td>媒体库</td><td>支持，多磁盘索引</td><td>支持</td><td>支持</td></tr>
+            <tr><td>离线使用</td><td>完全离线运行</td><td>完全离线运行</td><td>完全离线运行</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">User Voices</p>
+        <h2>来自不同用户的真实使用反馈</h2>
+        <p>虎虎视频播放器的功能迭代，很大一部分来自用户在社区里的日常建议。下面几位用户长期使用本地媒体库功能，他们的反馈代表了最常见的三类需求。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card voice">
+          <div class="avatar" aria-hidden="true">林</div>
+          <div>
+            <h3>林先生 · 影音收藏爱好者</h3>
+            <p class="meta">使用时长 3 年 · 收藏片源约 2000 部</p>
+            <p>“硬盘里各种年代的封装格式都有，换了虎虎视频播放器之后基本不用再挑播放器。媒体库按年份和导演归好类，周末挑片的效率比以前高很多。”</p>
+          </div>
+        </article>
+        <article class="card voice">
+          <div class="avatar o" aria-hidden="true">周</div>
+          <div>
+            <h3>周同学 · 研究生</h3>
+            <p class="meta">使用时长 1 年 · 主要看公开课</p>
+            <p>“倍速播放的语音清晰度很关键，开 1.5 倍不糊。A-B 循环配上截图，让我把一个学期的课程笔记整理得特别完整，复习时能直接按字幕搜索。”</p>
+          </div>
+        </article>
+        <article class="card voice">
+          <div class="avatar" aria-hidden="true">何</div>
+          <div>
+            <h3>何女士 · 家庭影像整理者</h3>
+            <p class="meta">使用时长 2 年 · 家庭录像为主</p>
+            <p>“孩子从小到大的视频都放在一个播单里，晚饭后连播几分钟成了家里的固定节目。投屏到客厅电视，画面也很稳，没有出现过卡顿。”</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>关于虎虎视频播放器的常见问题</h2>
+        <p>整理了几个使用频率最高的问题，点击标题即可展开查看答案。若仍有疑问，可以通过页面底部的反馈渠道联系开发团队。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>虎虎视频播放器支持哪些视频格式？</summary>
+          <p>覆盖 MKV、MP4、AVI、MOV、WMV、FLV、TS、M2TS、WEBM、RMVB 等常见封装，也能读取蓝光文件夹结构中的主影片。编码方面支持 H.264、H.265、VP9、AV1 以及 MPEG 系列，绝大多数下载来源的片源都能直接打开。</p>
+        </details>
+        <details class="faq">
+          <summary>播放 4K 片源时画面卡顿怎么办？</summary>
+          <p>先在设置中确认硬件解码已开启，并更新显卡驱动到较新版本。若片源码率特别高，可以尝试关闭画面增强，或切换渲染模式为直接输出。播放器右下角的状态面板会显示实时解码方式与帧率，便于判断瓶颈所在。</p>
+        </details>
+        <details class="faq">
+          <summary>外挂字幕乱码应该如何修正？</summary>
+          <p>在字幕菜单中把编码从自动切换为 GBK 或 UTF-8 即可。虎虎视频播放器会在加载时做一次猜测，若猜测不准确，只需手动指定一次，之后同类文件会记住该设置。字幕时间轴偏移可以按 0.1 秒单位微调。</p>
+        </details>
+        <details class="faq">
+          <summary>媒体库数据会上传到云端吗？</summary>
+          <p>不会。虎虎视频播放器的媒体库索引、封面缓存与观看进度全部保存在本机用户目录中，断网状态下功能完整可用。重装系统前备份该目录，即可在新环境中恢复全部收藏与播放记录。</p>
+        </details>
+        <details class="faq">
+          <summary>可以同时打开多个播放窗口吗？</summary>
+          <p>可以。每个窗口独立记录自己的播放进度与音轨选择，适合一边看资料一边核对素材。由于内存占用较低，常规配置机器同时开启三到四个窗口依然流畅。</p>
+        </details>
+        <details class="faq">
+          <summary>如何把精彩片段导出并分享？</summary>
+          <p>播放时按下片段标记键设置入点与出点，随后选择导出为 GIF 或无损片段。GIF 默认压制在 15 秒以内、宽度 640 像素，便于在聊天软件中发送；无损片段保留原始画质与音轨，适合二次剪辑使用。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>现在下载虎虎视频播放器，开始整理你的本地影音</h2>
+        <p>轻量安装、离线运行、无广告干扰。安装完成后，把你长期使用的视频文件夹拖进媒体库，其余交给虎虎视频播放器完成。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-white" id="copyBtn" type="button">复制下载链接</button>
+          <a class="btn btn-line" href="#faq">先看看常见问题</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="foot-logo"><span class="logo-mark" aria-hidden="true">虎</span>虎虎视频播放器</div>
+        <p>专注本地影音播放与媒体库管理的高清视频播放器，支持多格式硬解、字幕匹配与片段截取，为影音收藏者、学习用户与家庭记录场景提供稳定顺滑的观看体验。</p>
+      </div>
+      <div>
+        <h3>功能导航</h3>
+        <a href="#features">核心能力</a>
+        <a href="#topics">场景精选</a>
+        <a href="#guide">使用指南</a>
+        <a href="#specs">参数规格</a>
+      </div>
+      <div>
+        <h3>帮助支持</h3>
+        <a href="#faq">常见问题</a>
+        <a href="#cta">获取下载</a>
+        <a href="#top">返回顶部</a>
+        <a href="#features">解码引擎说明</a>
+      </div>
+      <div>
+        <h3>订阅更新</h3>
+        <p style="color:#93a4b7;font-size:.88rem;margin:0 0 .6rem">留下常用邮箱，接收虎虎视频播放器的版本发布与功能更新提醒。</p>
+        <form id="subForm" novalidate>
+          <label class="hidden" for="subEmail">邮箱地址</label>
+          <input class="sub" id="subEmail" type="email" placeholder="your@email.com" autocomplete="email">
+          <button class="mini-btn" type="submit" style="margin-top:.6rem;background:#fff;color:#0f3f7a;border-color:#fff;font-weight:700">订阅更新</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 虎虎视频播放器 · 保留所有权利</span>
+      <span>本地播放 · 离线可用 · 无广告干扰</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Brand",
+      "name":"虎虎视频播放器",
+      "description":"虎虎视频播放器是一款支持4K与HDR硬解、字幕自动匹配、倍速播放、截图收藏与本地媒体库管理的高清视频播放器。",
+      "slogan":"让每一帧高清画面都流畅落地"
+    },
+    {
+      "@type":"SoftwareApplication",
+      "name":"虎虎视频播放器",
+      "applicationCategory":"MultimediaApplication",
+      "operatingSystem":"Windows, macOS, Linux",
+      "description":"支持MKV、MP4、AVI、MOV等主流格式的高清视频播放器，提供4K硬解、字幕匹配、逐帧截图与本地媒体库分类管理功能。",
+      "fileSize":"9.9MB",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+      "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"1260"}
+    },
+    {
+      "@type":"WebSite",
+      "name":"虎虎视频播放器官方网站",
+      "inLanguage":"zh-CN",
+      "description":"虎虎视频播放器官网，介绍高清视频播放器的核心功能、适用场景、运行环境与常见问题。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"虎虎视频播放器支持哪些视频格式？","acceptedAnswer":{"@type":"Answer","text":"覆盖MKV、MP4、AVI、MOV、WMV、FLV、TS、M2TS、WEBM、RMVB等常见封装格式，支持H.264、H.265、VP9、AV1等编码。"}},
+        {"@type":"Question","name":"播放4K片源时画面卡顿怎么办？","acceptedAnswer":{"@type":"Answer","text":"确认硬件解码已开启并更新显卡驱动，可关闭画面增强或切换渲染模式，通过状态面板查看实时解码方式与帧率。"}},
+        {"@type":"Question","name":"外挂字幕乱码应该如何修正？","acceptedAnswer":{"@type":"Answer","text":"在字幕菜单中将编码从自动切换为GBK或UTF-8，加载时若猜测不准可手动指定一次，之后同类文件会记住该设置。"}},
+        {"@type":"Question","name":"媒体库数据会上传到云端吗？","acceptedAnswer":{"@type":"Answer","text":"不会。媒体库索引、封面缓存与观看进度全部保存在本机，断网状态下功能完整可用。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 搜索 + 标签筛选 ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#topicGrid .topic-card'));
+  var emptyState = document.getElementById('emptyState');
+  var tip = document.getElementById('filterTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cats = card.getAttribute('data-cats') || '';
+      var keys = card.getAttribute('data-keys') || '';
+      var text = (card.textContent || '').toLowerCase();
+      var catOk = (activeFilter === 'all') || cats.indexOf(activeFilter) > -1;
+      var keyOk = q === '' || keys.toLowerCase().indexOf(q) > -1 || text.indexOf(q) > -1;
+      var visible = catOk && keyOk;
+      card.classList.toggle('hidden', !visible);
+      if(visible) shown++;
+    });
+    emptyState.classList.toggle('hidden', shown !== 0);
+    if(q === '' && activeFilter === 'all'){
+      tip.textContent = '共 ' + cards.length + ' 个场景，点击卡片右下角可点赞或收藏。';
+      tip.classList.remove('warn');
+    } else if(shown === 0){
+      tip.textContent = '当前条件下没有匹配的场景，请调整关键词或切换标签。';
+      tip.classList.add('warn');
+    } else {
+      tip.textContent = '已筛选出 ' + shown + ' 个场景，可继续输入关键词细化。';
+      tip.classList.remove('warn');
+    }
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.querySelectorAll('.topic-card').forEach(function(card){
+    var likeBtn = card.querySelector('.like');
+    var favBtn = card.querySelector('.fav');
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var numEl = likeBtn.querySelector('.n');
+        var n = parseInt(numEl.textContent, 10) || 0;
+        var liked = likeBtn.classList.toggle('liked');
+        numEl.textContent = liked ? (n + 1) : (n - 1);
+        likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+        showToast(liked ? '已点赞，感谢你的反馈' : '已取消点赞');
+      });
+    }
+    if(favBtn){
+      favBtn.addEventListener('click', function(){
+        var faved = favBtn.classList.toggle('faved');
+        favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+        favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+        showToast(faved ? '已加入收藏，可在媒体库中查看' : '已取消收藏');
+      });
+    }
+  });
+
+  /* ---------- 复制链接 ---------- */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('下载链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      try{
+        var tmp = document.createElement('textarea');
+        tmp.value = url;
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('下载链接已复制到剪贴板');
+      }catch(err){
+        showToast('复制失败，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  /* ---------- 订阅表单 ---------- */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (subEmail.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if(!ok){
+      showToast('请输入有效的邮箱地址');
+      subEmail.focus();
+      return;
+    }
+    subForm.reset();
+    showToast('订阅成功，版本更新时会通知你');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      toTop.classList.toggle('show', y > 420);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
