@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费tv_在线电视直播_免费tv高清频道</title>
+<meta name="description" content="免费tv提供在线电视直播与高清频道聚合，覆盖新闻、体育、少儿、电影等节目分类，轻松查找免费tv频道与节目单。">
+<meta name="keywords" content="免费tv,在线电视直播,免费tv高清频道,电视直播">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.free-tv.example/">
+<meta property="og:title" content="免费tv_在线电视直播_免费tv高清频道">
+<meta property="og:description" content="免费tv提供在线电视直播与高清频道聚合，覆盖新闻、体育、少儿、电影等节目分类。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1b4fd8;
+  --brand-2:#3f7bff;
+  --brand-deep:#12307a;
+  --accent:#ff7a45;
+  --ink:#1c2233;
+  --ink-2:#434a5e;
+  --muted:#6b7387;
+  --line:#dde3f0;
+  --bg:#f5f7fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(19,48,122,.10);
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:1rem;
+}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em}
+p{margin:0 0 1em}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+ul{list-style:none;margin:0;padding:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(100% - 2rem,var(--max));margin-inline:auto}
+section{padding:3.2rem 0}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);background:#e8efff;padding:.3rem .8rem;border-radius:999px;margin-bottom:.8rem;font-weight:700}
+.section-title{font-size:clamp(1.4rem,2.6vw,2rem);margin-bottom:.4em}
+.section-desc{color:var(--muted);max-width:62ch;margin-bottom:2rem}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;color:var(--brand-deep)}
+.logo:hover{text-decoration:none}
+.logo .dot{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800}
+.nav-links{display:flex;gap:.2rem;align-items:center}
+.nav-links a{padding:.55rem .8rem;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:.94rem}
+.nav-links a:hover,.nav-links a:focus-visible{background:#e8efff;color:var(--brand);text-decoration:none}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;color:var(--ink)}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px}
+
+/* hero */
+.hero{background:
+  radial-gradient(1200px 500px at 88% -10%,rgba(63,123,255,.22),transparent),
+  linear-gradient(180deg,#eef3ff 0%,var(--bg) 78%);
+  padding:3.6rem 0 3rem;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.hero p.lead{font-size:1.06rem;color:var(--ink-2);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.78rem 1.4rem;border-radius:12px;font-weight:700;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(27,79,216,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--brand-deep)}
+.btn-ghost:hover{border-color:var(--brand-2);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem}
+.hero-stats b{display:block;font-size:1.5rem;color:var(--brand-deep)}
+.hero-stats span{font-size:.86rem;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:16/10;object-fit:cover;width:100%}
+.live-badge{position:absolute;left:1rem;top:1rem;background:rgba(20,26,44,.82);color:#fff;font-size:.78rem;padding:.35rem .7rem;border-radius:999px;display:flex;align-items:center;gap:.4rem;font-weight:700}
+.live-badge i{width:8px;height:8px;border-radius:50%;background:#ff3b30;display:inline-block;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.hero-caption{position:absolute;right:1rem;bottom:1rem;background:rgba(255,255,255,.94);border-radius:12px;padding:.6rem .9rem;font-size:.84rem;color:var(--ink-2);box-shadow:var(--shadow)}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem}
+.search-wrap{position:relative;flex:1 1 260px;max-width:380px}
+.search-wrap input{width:100%;padding:.7rem 1rem .7rem 2.4rem;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.95rem}
+.search-wrap input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 4px rgba(63,123,255,.15)}
+.search-wrap svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.88rem;font-weight:600;transition:all .18s ease}
+.tag:hover{border-color:var(--brand-2);color:var(--brand)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(27,79,216,.25)}
+.result-info{font-size:.88rem;color:var(--muted);margin-bottom:1rem}
+
+/* cards */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9d7f7}
+.card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e7ecfa}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-badge{position:absolute;left:.7rem;top:.7rem;background:rgba(27,79,216,.92);color:#fff;font-size:.72rem;padding:.22rem .6rem;border-radius:999px;font-weight:700}
+.card-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.02rem;margin:0}
+.card-body p{font-size:.88rem;color:var(--muted);margin:0}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.like-btn{background:#f3f6ff;border:1px solid #dbe4fa;border-radius:999px;padding:.28rem .7rem;font-size:.8rem;color:var(--brand-deep);font-weight:700;display:inline-flex;gap:.3rem;align-items:center;transition:all .18s ease}
+.like-btn:hover{background:#e4ecff}
+.like-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff}
+.hide{display:none !important}
+
+/* why / features */
+.features{background:#fff;border-block:1px solid var(--line)}
+.feature-grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.feature{padding:1.4rem;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line);transition:transform .2s ease,box-shadow .2s ease}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800;margin-bottom:.8rem}
+.feature h3{font-size:1.05rem}
+.feature p{font-size:.92rem;color:var(--muted);margin:0}
+
+/* guide */
+.guide-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.guide-grid img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.step-list li{display:flex;gap:.9rem;padding:.7rem 0;border-bottom:1px dashed var(--line)}
+.step-list li:last-child{border-bottom:0}
+.step-list .num{flex:0 0 30px;height:30px;border-radius:9px;background:#e8efff;color:var(--brand-deep);display:grid;place-items:center;font-weight:800;font-size:.86rem}
+.step-list b{display:block;font-size:.98rem}
+.step-list span{font-size:.9rem;color:var(--muted)}
+
+/* news */
+.news-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.news-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;transition:transform .2s ease,box-shadow .2s ease}
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.news-card time{font-size:.8rem;color:var(--brand);font-weight:700}
+.news-card h3{font-size:1.03rem;margin:.4rem 0}
+.news-card p{font-size:.9rem;color:var(--muted);margin:0}
+.news-actions{display:flex;gap:.5rem;margin-top:.9rem}
+.mini-btn{font-size:.78rem;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);transition:all .18s ease}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* faq */
+.faq{background:#fff;border-block:1px solid var(--line)}
+.faq-item{border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;background:var(--bg)}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;transition:transform .25s ease}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;color:var(--ink-2);font-size:.93rem}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1rem}
+
+/* cta */
+.cta{background:linear-gradient(120deg,var(--brand-deep),var(--brand) 60%,var(--brand-2));color:#fff;border-radius:22px;padding:2.6rem 1.8rem;text-align:center;margin:0 auto}
+.cta h2{color:#fff;font-size:clamp(1.4rem,2.8vw,2rem)}
+.cta p{color:rgba(255,255,255,.86);max-width:56ch;margin-inline:auto}
+.cta .btn-ghost{background:#fff;color:var(--brand-deep);border-color:#fff}
+
+/* footer */
+.site-footer{background:#121a30;color:#c3cbe0;padding:2.6rem 0 1.4rem;margin-top:3rem}
+.footer-grid{display:grid;gap:1.8rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+.site-footer a{color:#c3cbe0;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-brand p{font-size:.9rem;max-width:40ch}
+.footer-links li{margin-bottom:.45rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast & backtop */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#121a30;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s ease;z-index:120;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.backtop{position:fixed;right:1.2rem;bottom:2.2rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.1rem;display:grid;place-items:center;opacity:0;pointer-events:none;transition:all .25s ease;z-index:110;box-shadow:0 8px 20px rgba(27,79,216,.35)}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--brand-deep);transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .guide-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  section{padding:2.4rem 0}
+  .nav-toggle{display:block}
+  .nav-links{
+    position:absolute;left:1rem;right:1rem;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+    padding:.5rem;display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .9rem}
+  .hero{padding:2.2rem 0}
+  .hero-stats{gap:1.1rem}
+  .hero-caption{display:none}
+  .cta{padding:2rem 1.2rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  body{font-size:.96rem}
+  .grid{grid-template-columns:1fr}
+  .filter-bar{align-items:stretch}
+  .search-wrap{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="#top" aria-label="免费tv 首页"><span class="dot">TV</span>免费tv</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#channels">频道广场</a></li>
+        <li><a href="#features">平台亮点</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#news">直播资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与反馈</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">在线电视直播 · 高清频道聚合</span>
+        <h1>免费tv，把<em>在线电视直播</em>装进浏览器</h1>
+        <p class="lead">免费tv是一个面向中文观众的在线电视直播导航平台，聚合新闻、体育、少儿、纪录片、电影与地方台等免费tv高清频道。无需安装客户端，打开网页即可切换节目，节目单与频道分类一目了然。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#channels">浏览免费tv频道</a>
+          <a class="btn btn-ghost" href="#guide">查看使用指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>260+</b><span>收录频道</span></div>
+          <div><b>12</b><span>节目分类</span></div>
+          <div><b>24h</b><span>持续更新</span></div>
+          <div><b>1080P</b><span>高清画质</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1000&q=80" alt="免费tv在线电视直播首页展示客厅电视与高清频道画面" loading="eager">
+        <span class="live-badge"><i></i>LIVE 直播中</span>
+        <span class="hero-caption">免费tv · 高清频道实时观看</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="channels">
+    <div class="container">
+      <span class="eyebrow">频道广场</span>
+      <h2 class="section-title">免费tv 高清频道分类速览</h2>
+      <p class="section-desc">按内容类型筛选你关心的频道，输入关键词即可快速检索。每张卡片都标注了收视热度与节目时段，帮助你更快找到适合当下观看的免费tv直播。</p>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索频道</label>
+          <input id="searchInput" type="search" placeholder="搜索频道，如：体育、少儿、电影" autocomplete="off">
+        </div>
+        <div class="tags" role="tablist" aria-label="频道分类筛选">
+          <button class="tag active" data-cat="all" role="tab" aria-selected="true">全部</button>
+          <button class="tag" data-cat="news" role="tab" aria-selected="false">新闻资讯</button>
+          <button class="tag" data-cat="sports" role="tab" aria-selected="false">体育赛事</button>
+          <button class="tag" data-cat="kids" role="tab" aria-selected="false">少儿动画</button>
+          <button class="tag" data-cat="movie" role="tab" aria-selected="false">电影剧场</button>
+          <button class="tag" data-cat="doc" role="tab" aria-selected="false">纪录片</button>
+        </div>
+      </div>
+
+      <p class="result-info" id="resultInfo" aria-live="polite">共展示 8 个频道，支持关键词与分类组合筛选。</p>
+
+      <div class="grid" id="channelGrid">
+
+        <article class="card" data-cat="news">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=700&q=80" alt="免费tv新闻资讯频道直播画面，主播在新闻演播室播报" loading="lazy">
+            <span class="card-badge">新闻资讯</span>
+          </div>
+          <div class="card-body">
+            <h3>晨间新闻台</h3>
+            <p>整点滚动播报国内外要闻，配有天气与交通提示，适合早间通勤时打开免费tv收听。</p>
+            <div class="card-meta">
+              <span>每日 06:00–12:00</span>
+              <button class="like-btn" type="button" data-likes="128">♥ <span>128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="sports">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1504457047772-9a37cb8f0b8f?auto=format&fit=crop&w=700&q=80" alt="免费tv体育赛事频道现场直播绿茵足球比赛" loading="lazy">
+            <span class="card-badge">体育赛事</span>
+          </div>
+          <div class="card-body">
+            <h3>绿茵体育直播</h3>
+            <p>覆盖足球、篮球与羽毛球热门赛事，赛前分析与赛后集锦同步呈现，体育迷的免费tv常看频道。</p>
+            <div class="card-meta">
+              <span>赛事日 19:30 起</span>
+              <button class="like-btn" type="button" data-likes="96">♥ <span>96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="kids">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=700&q=80" alt="免费tv少儿动画频道播放的亲子动画节目场景" loading="lazy">
+            <span class="card-badge">少儿动画</span>
+          </div>
+          <div class="card-body">
+            <h3>童趣动画台</h3>
+            <p>精选亲子动画与益智手工节目，画面柔和、节奏轻快，家长可放心让孩子通过免费tv观看。</p>
+            <div class="card-meta">
+              <span>每日 08:00–20:00</span>
+              <button class="like-btn" type="button" data-likes="142">♥ <span>142</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80" alt="免费tv电影剧场频道播放经典影片的光影银幕画面" loading="lazy">
+            <span class="card-badge">电影剧场</span>
+          </div>
+          <div class="card-body">
+            <h3>光影电影剧场</h3>
+            <p>每晚轮播经典剧情片与家庭电影，配套片单推荐与导演小传，是免费tv夜晚档的人气之选。</p>
+            <div class="card-meta">
+              <span>每日 20:00–23:30</span>
+              <button class="like-btn" type="button" data-likes="88">♥ <span>88</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=80" alt="免费tv纪录片频道播出的自然与宇宙题材高清画面" loading="lazy">
+            <span class="card-badge">纪录片</span>
+          </div>
+          <div class="card-body">
+            <h3>寰宇纪录片</h3>
+            <p>从海洋生态到人文历史，高清纪录片连续播映，用舒缓旁白带你慢下来，在免费tv里耐心看世界。</p>
+            <div class="card-meta">
+              <span>每日 14:00–18:00</span>
+              <button class="like-btn" type="button" data-likes="74">♥ <span>74</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="news">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=700&q=80" alt="免费tv财经与民生资讯频道演播室大屏数据直播画面" loading="lazy">
+            <span class="card-badge">新闻资讯</span>
+          </div>
+          <div class="card-body">
+            <h3>民生财经观察</h3>
+            <p>聚焦消费、交通、教育与城市服务话题，用通俗语言解读数据变化，帮助观众理解身边的经济账。</p>
+            <div class="card-meta">
+              <span>工作日 12:30 播出</span>
+              <button class="like-btn" type="button" data-likes="61">♥ <span>61</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="sports">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80" alt="免费tv篮球赛事直播频道球馆比赛实况画面" loading="lazy">
+            <span class="card-badge">体育赛事</span>
+          </div>
+          <div class="card-body">
+            <h3>篮球快线</h3>
+            <p>联赛焦点战、季后赛场次与球星数据板同步上线，弹幕式数据提示让免费tv观赛更立体。</p>
+            <div class="card-meta">
+              <span>每周末 15:00 起</span>
+              <button class="like-btn" type="button" data-likes="53">♥ <span>53</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="kids">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=700&q=80" alt="免费tv儿童益智节目中的积木与手工课堂画面" loading="lazy">
+            <span class="card-badge">少儿动画</span>
+          </div>
+          <div class="card-body">
+            <h3>小小科学屋</h3>
+            <p>用小实验讲清自然现象，把知识点变成可视化的演示，适合亲子共同观看并动手复现。</p>
+            <div class="card-meta">
+              <span>每日 17:00 重播</span>
+              <button class="like-btn" type="button" data-likes="47">♥ <span>47</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p id="emptyTip" class="result-info hide">没有匹配到相关免费tv频道，试试更换关键词或切换分类。</p>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="container">
+      <span class="eyebrow">平台亮点</span>
+      <h2 class="section-title">为什么把免费tv作为日常观看入口</h2>
+      <p class="section-desc">我们在频道整理、播放体验和内容分类上做了持续的细节打磨，让在线电视直播这件事回归简单：找得到、看得清、切得快。</p>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ico">01</div>
+          <h3>清晰分类，快速定位</h3>
+          <p>按新闻、体育、少儿、电影、纪录片等维度归档频道，配合关键词检索与标签筛选，几秒内就能锁定想看的节目类型。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">02</div>
+          <h3>轻量加载，流畅切换</h3>
+          <p>页面采用流式布局与弹性图片，自适应手机、平板与桌面；切换频道时保留观看记录，减少重复查找的麻烦。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">03</div>
+          <h3>节目时段一目了然</h3>
+          <p>每个频道卡片标注常规播出时段与内容简介，方便安排观看计划，也便于家长为孩子挑选合适的观看时间。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">04</div>
+          <h3>收藏与点赞，留下偏爱</h3>
+          <p>对常看的频道点赞、收藏，形成个人专属的免费tv频道清单，下次打开直接进入熟悉的内容区域。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">05</div>
+          <h3>多端一致的操作体验</h3>
+          <p>移动端导航自动折叠，触控区域更大；桌面端保留完整分类条，搜索框支持实时反馈，操作路径保持一致。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">06</div>
+          <h3>资讯与节目联动</h3>
+          <p>直播资讯区同步播出计划与热门节目动态，看节目之前先了解内容背景，让每一次打开免费tv都更有预期。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="container">
+      <span class="eyebrow">使用指南</span>
+      <h2 class="section-title">三步开始你的免费tv观看之旅</h2>
+      <div class="guide-grid">
+        <img src="https://images.unsplash.com/photo-1517605817225-1a38c4948724?auto=format&fit=crop&w=900&q=80" alt="用户在笔记本电脑上打开免费tv网页观看在线电视直播" loading="lazy">
+        <div>
+          <p class="section-desc" style="margin-bottom:1rem">不需要注册复杂账号，也不必安装额外软件。打开免费tv首页，按下面的顺序操作，就能进入并开始观看想要的内容。</p>
+          <ol class="step-list">
+            <li>
+              <span class="num">1</span>
+              <div><b>选择频道分类</b><span>在“频道广场”点击新闻、体育、少儿、电影或纪录片标签，页面会即时筛选出对应频道。</span></div>
+            </li>
+            <li>
+              <span class="num">2</span>
+              <div><b>搜索具体频道</b><span>在搜索框输入频道名称或主题关键词，结果区会实时显示匹配数量，找不到时可清空重试。</span></div>
+            </li>
+            <li>
+              <span class="num">3</span>
+              <div><b>点赞、收藏并持续关注</b><span>点击卡片上的爱心记录喜好，收藏感兴趣的内容，后续在资讯区查看节目更新与播出提醒。</span></div>
+            </li>
+          </ol>
+          <p style="margin-top:1rem;color:var(--muted);font-size:.92rem">建议在家庭网络环境下观看，画面与声音更稳定；移动端可将页面添加到主屏幕，获得接近应用的使用体验。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <span class="eyebrow">直播资讯</span>
+      <h2 class="section-title">免费tv 近期节目与频道动态</h2>
+      <p class="section-desc">围绕频道上新、节目编排与观看体验形成的短讯，帮助你了解近期值得关注的在线电视直播内容。</p>
+      <div class="news-grid">
+
+        <article class="news-card">
+          <time datetime="2026-12-02">2026年12月2日</time>
+          <h3>冬季档节目编排完成，纪录片时段提前</h3>
+          <p>寰宇纪录片频道的自然题材节目调整至下午时段，配合更长的连续播出时长，方便观众在周末午后连续观看两到三集内容，也减少了中途切换的频率。</p>
+          <div class="news-actions">
+            <button class="mini-btn save-btn" type="button">☆ 收藏资讯</button>
+            <button class="mini-btn" type="button" data-copy="免费tv 冬季档节目编排完成">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <time datetime="2026-11-28">2026年11月28日</time>
+          <h3>青少年体育赛事周开启，篮球快线加播</h3>
+          <p>篮球快线在周末黄金时段增加两场校园赛事转播，并上线数据提示层，实时呈现得分、篮板与犯规数据，让免费tv观赛体验更接近专业转播。</p>
+          <div class="news-actions">
+            <button class="mini-btn save-btn" type="button">☆ 收藏资讯</button>
+            <button class="mini-btn" type="button" data-copy="免费tv 青少年体育赛事周加播篮球快线">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <time datetime="2026-11-21">2026年11月21日</time>
+          <h3>少儿内容新增科普实验系列，家长端提示同步上线</h3>
+          <p>小小科学屋推出新的实验单元，每集围绕一个基础物理现象展开，并附带材料清单。家长可在卡片上直接查看适合年龄与时长提示，挑选更稳妥的观看时段。</p>
+          <div class="news-actions">
+            <button class="mini-btn save-btn" type="button">☆ 收藏资讯</button>
+            <button class="mini-btn" type="button" data-copy="免费tv 少儿科普实验系列上线">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <time datetime="2026-11-14">2026年11月14日</time>
+          <h3>频道检索速度优化，标签筛选支持组合查询</h3>
+          <p>频道广场完成一轮体验更新，关键词与分类标签可以组合使用，结果数量即时反馈。对于习惯快速切换频道的观众，查找路径由三次点击缩短为一次筛选。</p>
+          <div class="news-actions">
+            <button class="mini-btn save-btn" type="button">☆ 收藏资讯</button>
+            <button class="mini-btn" type="button" data-copy="免费tv 频道检索速度优化">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <time datetime="2026-11-05">2026年11月5日</time>
+          <h3>民生财经观察推出通勤时段简版播报</h3>
+          <p>简版播报压缩至十五分钟，聚焦当天最需要了解的生活类信息。工作日的午间与晚间各有一次播出，适合在短时间的休息间隙打开免费tv快速了解。</p>
+          <div class="news-actions">
+            <button class="mini-btn save-btn" type="button">☆ 收藏资讯</button>
+            <button class="mini-btn" type="button" data-copy="免费tv 民生财经观察简版播报上线">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <time datetime="2026-10-27">2026年10月27日</time>
+          <h3>电影剧场增设片单页，观影前先看内容简介</h3>
+          <p>光影电影剧场为每部影片补充简介、时长与适龄提示，方便观众在选择时判断。片单页会标注首播时间，便于提前安排晚上的观看计划。</p>
+          <div class="news-actions">
+            <button class="mini-btn save-btn" type="button">☆ 收藏资讯</button>
+            <button class="mini-btn" type="button" data-copy="免费tv 电影剧场片单页上线">复制链接</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="container">
+      <span class="eyebrow">常见问题</span>
+      <h2 class="section-title">关于免费tv的疑问与解答</h2>
+      <p class="section-desc">下面整理了观众在使用在线电视直播时最常提出的问题，点击条目可展开查看完整回答。</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">免费tv需要注册账号才能观看吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>不需要。打开网页即可浏览频道并开始观看，点赞与收藏状态会保存在本地，便于下次打开时继续使用。如果希望同步多台设备之间的记录，可以在后续功能中绑定账号。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">手机端观看时画面卡顿怎么处理？<span class="plus">+</span></button>
+          <div class="faq-a"><p>建议先切换到稳定的无线网络，并关闭后台占用带宽的应用。若仍在缓冲，可以在频道列表中选择清晰度稍低的线路，或在晚间高峰时段错峰观看。页面本身已做轻量化处理，图片与脚本按需加载，不会额外增加负担。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">频道内容多久更新一次？<span class="plus">+</span></button>
+          <div class="faq-a"><p>频道分类与节目时段通常每周复核一次，遇到赛季、节庆或特别节目会临时补充。直播资讯区会记录近期调整，方便观众了解编排变化。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以为孩子设置观看限制吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>可以在筛选栏中选择“少儿动画”分类，专注在适合儿童的内容区域。频道卡片上标注了常规播出时段，家长可根据实际作息安排观看时间，并建议在公共区域共同观看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何看待免费tv的频道来源与版权？<span class="plus">+</span></button>
+          <div class="faq-a"><p>平台以导航与信息整理为主要职能，频道内容来自公开可访问的播出资源。我们尊重原创与版权，如权利人认为存在不当引用，可通过页面底部的联系方式反馈，我们会在核实后及时处理。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <h2>把免费tv加入你的观看清单</h2>
+        <p>无论是清晨的新闻播报、夜晚的电影剧场，还是周末的赛事直播，免费tv都希望成为你随手可用的在线电视直播入口。欢迎收藏本页，并把频道推荐给同样喜欢看电视的朋友。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-ghost" href="#channels">返回频道广场</a>
+          <button class="btn" style="background:var(--accent);color:#fff" type="button" data-copy="https://www.free-tv.example/">复制首页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>免费tv</h4>
+        <p>免费tv是面向中文观众的在线电视直播导航与高清频道聚合平台，持续整理新闻、体育、少儿、电影与纪录片等节目分类，帮助观众更轻松地找到想看的内容。</p>
+      </div>
+      <div>
+        <h4>频道分类</h4>
+        <ul class="footer-links">
+          <li><a href="#channels">新闻资讯频道</a></li>
+          <li><a href="#channels">体育赛事频道</a></li>
+          <li><a href="#channels">少儿动画频道</a></li>
+          <li><a href="#channels">电影剧场频道</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用帮助</h4>
+        <ul class="footer-links">
+          <li><a href="#guide">观看指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">直播资讯</a></li>
+          <li><a href="#features">平台亮点</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul class="footer-links">
+          <li><a href="#contact">频道建议</a></li>
+          <li><a href="#contact">问题反馈</a></li>
+          <li><a href="#contact">版权说明</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 免费tv · 在线电视直播与免费tv高清频道聚合</span>
+      <span>关键词导航：免费tv 在线电视直播 免费tv高清频道</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "免费tv",
+  "url": "https://www.free-tv.example/",
+  "description": "免费tv提供在线电视直播与高清频道聚合，覆盖新闻、体育、少儿、电影等节目分类。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "免费tv",
+    "url": "https://www.free-tv.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.free-tv.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* mobile nav */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* filtering */
+  var grid = document.getElementById('channelGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var searchInput = document.getElementById('searchInput');
+  var resultInfo = document.getElementById('resultInfo');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.dataset.cat === currentCat);
+      var text = card.textContent.toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var visible = catOk && kwOk;
+      card.classList.toggle('hide', !visible);
+      if(visible){ shown++; }
+    });
+    resultInfo.textContent = '共展示 ' + shown + ' 个频道' + (kw ? '（关键词：' + searchInput.value.trim() + '）' : '') + '，支持关键词与分类组合筛选。';
+    emptyTip.classList.toggle('hide', shown !== 0);
+  }
+
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      tag.classList.add('active');
+      tag.setAttribute('aria-selected','true');
+      currentCat = tag.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* likes */
+  Array.prototype.forEach.call(document.querySelectorAll('.like-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('span');
+      var n = parseInt(btn.dataset.likes, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        n = n - 1;
+        btn.dataset.likes = n;
+        countEl.textContent = n;
+      } else {
+        btn.classList.add('liked');
+        n = n + 1;
+        btn.dataset.likes = n;
+        countEl.textContent = n;
+        showToast('已为该频道点赞');
+      }
+    });
+  });
+
+  /* FAQ accordion */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  /* save news */
+  Array.prototype.forEach.call(document.querySelectorAll('.save-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏资讯';
+      showToast(saved ? '已加入资讯收藏' : '已取消收藏');
+    });
+  });
+
+  /* copy */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast('链接已复制到剪贴板'); },
+        function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+    catch(e){ showToast('复制失败，请手动复制'); }
+    document.body.removeChild(ta);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){ copyText(btn.dataset.copy); });
+  });
+
+  /* back to top */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
